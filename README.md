@@ -1,43 +1,71 @@
-**English** · [Français](README.fr.md)
-
-**Anthony Hunt** · [Project page on ingevision.cloud](https://ingevision.cloud/?lang=en&p=lomo) · [LinkedIn](https://www.linkedin.com/in/anthony-hunt-3948a9196) · [GitHub profile](https://github.com/anthohunt)
-
-> Showcase repository: the code and data of this project are private; this README describes it.
-
 # LoMo
 
-A supply chain course where students design a European network, simulate it and compare a classic network with a Physical Internet network, on the web or in virtual reality.
+**English** · [Français](README.fr.md)
 
-## The problem
+**A supply chain course: students design a European logistics network, simulate it, then rebuild it with Physical Internet options and measure the gap.** It runs on HITeC, the school's multiplayer VR teaching platform, and is played together on a computer, a phone or a Meta Quest headset.
 
-The Physical Internet proposes sharing warehouses, factories and carriers instead of each company owning its own. The idea stays abstract until you see it play out on costs, lead times and carbon. LoMo serves an engineering school for a master's module: students build two networks and measure the gap. Part of the group refused the headset, hence a complete web version.
+> Showcase repository. The code, scenarios and course content are private; nothing here can be installed or run.
 
-## How it works
+![The map of the starting network, a fulfilment centre opened in Madrid, a 150-day run and its four results, then the switch to hyperconnected transport seen on a phone](docs/demo.webp)
 
-- The teacher prepares the scenario: cities, costs of warehouses, factories and trucks in euros and in carbon, products and bills of materials, demand per customer.
-- The student places factories, warehouses and distribution centres on a map of 149 European cities and draws demand as curves (stable, seasonal, growing).
-- They set decisions per site: trucks, production lines, storage, safety stock, logistics links.
-- They first design a baseline network, then a Physical Internet version with hubs, open factories and warehouses, and independent carriers, among five modes.
-- A simulation engine runs the network; a calculation service derives about thirty indicators from it (finance, service, stock, carbon).
-- The two networks are shown side by side for comparison.
+*Animated preview of the web version: French interface, English captions. Demo accounts and a test scenario.*
 
-## What is built
+<details><summary>French version of the preview</summary>
 
-On hold, nothing in production.
+![La carte du réseau de départ, un centre de traitement ouvert à Madrid, un calcul de 150 jours et ses quatre résultats, puis le passage au transport hyperconnecté vu sur un téléphone](docs/demo.fr.webp)
 
-- A first version was used during the June 2026 course: online scenario builder, a fallback web page that reproduces the headset settings, export to the headset, import of results, Excel templates to work without a server.
-- Bugs fixed along the way: a 28-city map exported instead of the 149-city one (actors lost, flat simulation), simultaneous saves overwriting each other (9 out of 10 lost before the fix).
-- Since October, the course runs entirely inside the school's VR platform, web and Meta Quest headset, in multiplayer. The 15 steps of the build campaign were validated by an independent judge; 84 LoMo tests pass on the redesigned web page.
-- A demo video is being shot: 7 sequences delivered out of 11.
+</details>
 
-## What is public
+## Why
 
-This showcase is public; the code, scenarios and course content stay private.
+The Physical Internet proposes that companies share warehouses, factories and carriers instead of each owning its own. The idea stays abstract until students see it change costs, lead times and carbon on a network they built themselves. LoMo was made for a master's module in an engineering school.
 
-## Tech stack
+## How a session runs
 
-- Unity, Meta Quest, Netcode for GameObjects
-- Python for the scenario builder and Excel exports (openpyxl)
-- Leaflet for the map
-- Indicator service in Node.js and TypeScript
-- Docker, Traefik
+- **Room.** The teacher opens a room and loads a scenario: suppliers, a factory, a distribution centre, customers across Europe, a year in three seasons.
+- **Seats.** Each student takes one facility. A change made on any device shows up for everyone.
+- **Decisions.** Students open fulfilment centres on the map (size S, M or L), then set shelves, trucks and production lines season by season. A checklist blocks the run until nothing is missing.
+- **Simulation.** The teacher runs 150 days of deliveries. Results come in four families (efficiency, carbon, service, cost), then facility by facility.
+- **Five settings.** The baseline, then four Physical Internet settings: hyperconnected transport, open distribution and fulfilment centres, distributed manufacturing, open factories. Each one is compared with the baseline.
+
+![Results of one run on the test scenario: efficiency 20.1 %, carbon 2,404,593 kg, service quality 96.2 %, total cost 10,441,934 €](docs/results.webp)
+
+*Results screen after one 150-day run of the test scenario (frame from the preview above). The values come from test data, not from a class.*
+
+![The LoMo station seen in the Unity headset app](docs/vr.webp)
+
+*The same course in the Meta Quest headset (capture with a French title).*
+
+## Architecture
+
+![LoMo architecture: browsers go to the HITeC site, headsets to a room engine over Netcode; the room engine sends the network to the indicator service, which has the simulation engine run the deliveries](docs/architecture.svg)
+
+<details><summary>French version of the diagram</summary>
+
+![Architecture de LoMo : les navigateurs passent par le site HITeC, les casques par un moteur de salle en Netcode ; le moteur de salle envoie le réseau au service d'indicateurs, qui fait simuler les livraisons par le moteur de simulation](docs/architecture.fr.svg)
+
+</details>
+
+- **Clients:** web browser (PC or phone) and the HITeC Unity app on Meta Quest.
+- **Room engine:** Unity, one instance per room, synced with the web over Netcode for GameObjects and WebSocket.
+- **Indicator service:** Node.js and TypeScript, about thirty indicators (finance, service, stock, carbon).
+- **Simulation engine:** Python, FastAPI, Redis.
+- **Hosting:** Docker and nginx on a school server, school network only.
+
+## Status
+
+- **June 2026.** First version used in class. Part of the group turned down the headset, so the course was rebuilt web first, headset optional.
+- **October 2026.** Rebuilt inside HITeC, web and headset in the same room.
+- **Since 1 November 2026.** On hold, not in production. The test instance on the school server is stopped.
+
+## Limits
+
+- The final acceptance test of the October version has not been run.
+- Built for one school and one module.
+- The code is private: this repository only documents the project.
+
+---
+
+**Anthony Hunt** · [Project page](https://ingevision.cloud/en/?p=lomo) · [LinkedIn](https://www.linkedin.com/in/anthony-hunt-3948a9196) · [GitHub](https://github.com/anthohunt)
+
+© 2026 Anthony Hunt. Text and images all rights reserved; the code is not published.
