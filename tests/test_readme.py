@@ -17,12 +17,7 @@ def tracked_text_files():
         ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout.split()
     exts = {".md", ".yml", ".yaml", ".json", ".py", ".txt", ".svg"}
-    # .claude/ holds session settings of the review branch, never merged to main.
-    return [
-        ROOT / p
-        for p in out
-        if Path(p).suffix in exts and not p.startswith(".claude/")
-    ]
+    return [ROOT / p for p in out if Path(p).suffix in exts]
 
 
 def links(path):
