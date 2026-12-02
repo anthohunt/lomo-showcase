@@ -1,43 +1,71 @@
-[English](README.md) · **Français**
-
-**Anthony Hunt** · [Fiche du projet sur ingevision.cloud](https://ingevision.cloud/?p=lomo) · [LinkedIn](https://www.linkedin.com/in/anthony-hunt-3948a9196) · [Profil GitHub](https://github.com/anthohunt)
-
-> Dépôt vitrine : le code et les données de ce projet sont privés ; ce README le décrit.
-
 # LoMo
 
-Un cours de chaîne logistique où les étudiants conçoivent un réseau européen, le simulent et comparent un réseau classique à un réseau de l'Internet physique, sur le web ou en réalité virtuelle.
+[English](README.md) · **Français**
 
-## Le problème
+**Un cours de chaîne logistique : les étudiants conçoivent un réseau logistique européen, le simulent, puis le refont avec les options de l'Internet physique et mesurent l'écart.** Il tourne sur HITeC, la plateforme pédagogique de réalité virtuelle multijoueur de l'école, et se joue ensemble sur ordinateur, téléphone ou casque Meta Quest.
 
-L'Internet physique propose de partager entrepôts, usines et transporteurs au lieu que chaque entreprise possède les siens. L'idée est abstraite tant qu'on ne la voit pas jouer sur des coûts, des délais et du carbone. LoMo sert à une école d'ingénieurs pour un module de master : les étudiants construisent deux réseaux et mesurent l'écart. Une partie du groupe refusait le casque, d'où une version web complète.
+> Dépôt vitrine. Le code, les scénarios et le contenu du cours sont privés ; rien ici ne s'installe ni ne s'exécute.
 
-## Comment ça marche
+![La carte du réseau de départ, un centre de traitement ouvert à Madrid, un calcul de 150 jours et ses quatre résultats, puis le passage au transport hyperconnecté vu sur un téléphone (légendes en anglais)](docs/demo.webp)
 
-- L'enseignant prépare le scénario : villes, coûts des entrepôts, usines et camions en euros et en carbone, produits et nomenclatures, demande par client.
-- L'étudiant place ses usines, entrepôts et centres de distribution sur une carte de 149 villes d'Europe et dessine la demande par courbes (stable, saisonnière, en croissance).
-- Il pose ses décisions par site : camions, lignes de production, stockage, stock de sécurité, liens logistiques.
-- Il conçoit d'abord un réseau de base, puis une version Internet physique avec hubs, usines et entrepôts ouverts, et transporteurs indépendants, parmi cinq modes.
-- Un moteur de simulation fait tourner le réseau ; un service de calcul en tire une trentaine d'indicateurs (finance, service, stock, carbone).
-- Les deux réseaux s'affichent côte à côte pour être comparés.
+*Aperçu animé de la version web : interface en français, légendes en anglais. Comptes de démonstration et scénario de test.*
 
-## Ce qui est construit
+<details><summary>Aperçu en version française</summary>
 
-En pause, rien en production.
+![La carte du réseau de départ, un centre de traitement ouvert à Madrid, un calcul de 150 jours et ses quatre résultats, puis le passage au transport hyperconnecté vu sur un téléphone](docs/demo.fr.webp)
 
-- Une première version a servi pendant le cours de juin 2026 : constructeur de scénarios en ligne, page web de secours qui reproduit les réglages du casque, export vers le casque, import des résultats, modèles Excel pour travailler sans serveur.
-- Bugs corrigés en route : une carte de 28 villes exportée à la place de celle de 149 (acteurs perdus, simulation plate), des sauvegardes simultanées qui s'écrasaient (9 sur 10 perdues avant correction).
-- Depuis octobre, le cours se joue en entier dans la plateforme VR de l'école, web et casque Meta Quest, en multijoueur. Les 15 étapes de la campagne de construction ont été validées par un juge indépendant ; 84 tests LoMo passent sur la page web refondue.
-- Une vidéo de démonstration est en tournage : 7 séquences livrées sur 11.
+</details>
 
-## Ce qui est public
+## Pourquoi
 
-Cette vitrine est publique ; le code, les scénarios et le contenu du cours restent privés.
+L'Internet physique propose que les entreprises partagent entrepôts, usines et transporteurs au lieu que chacune possède les siens. L'idée reste abstraite tant que les étudiants ne la voient pas changer les coûts, les délais et le carbone d'un réseau qu'ils ont construit eux-mêmes. LoMo a été conçu pour un module de master d'une école d'ingénieurs.
 
-## Pile technique
+## Déroulé d'une séance
 
-- Unity, Meta Quest, Netcode for GameObjects
-- Python pour le constructeur de scénarios et les exports Excel (openpyxl)
-- Leaflet pour la carte
-- Service d'indicateurs en Node.js et TypeScript
-- Docker, Traefik
+- **Salle.** Le professeur ouvre une salle et charge un scénario : fournisseurs, une usine, un centre de distribution, des clients dans toute l'Europe, une année en trois saisons.
+- **Postes.** Chaque étudiant prend une installation. Un changement fait sur n'importe quel appareil s'affiche chez tous.
+- **Décisions.** Les étudiants ouvrent des centres de traitement sur la carte (taille S, M ou L), puis règlent étagères, camions et lignes de production saison par saison. Une liste bloque le calcul tant qu'il manque quelque chose.
+- **Simulation.** Le professeur lance 150 jours de livraisons. Les résultats tiennent en quatre familles (efficience, carbone, service, coût), puis installation par installation.
+- **Cinq réglages.** Le réseau de base, puis quatre réglages de l'Internet physique : transport hyperconnecté, centres de distribution et de traitement ouverts, fabrication distribuée, usines ouvertes. Chacun est comparé au réseau de base.
+
+![Résultats d'un calcul sur le scénario de test : efficience 20,1 %, carbone 2 404 593 kg, qualité de service 96,2 %, coût total 10 441 934 €](docs/results.webp)
+
+*Écran des résultats après un calcul de 150 jours sur le scénario de test (image extraite de l'aperçu). Les valeurs viennent de données de test, pas d'un cours.*
+
+![Le poste LoMo vu dans l'application Unity du casque](docs/vr.webp)
+
+*Le même cours dans le casque Meta Quest.*
+
+## Architecture
+
+![Architecture de LoMo (en anglais) : les navigateurs passent par le site HITeC, les casques par un moteur de salle en Netcode ; le moteur de salle envoie le réseau au service d'indicateurs, qui fait simuler les livraisons par le moteur de simulation](docs/architecture.svg)
+
+<details><summary>Diagramme en français</summary>
+
+![Architecture de LoMo : les navigateurs passent par le site HITeC, les casques par un moteur de salle en Netcode ; le moteur de salle envoie le réseau au service d'indicateurs, qui fait simuler les livraisons par le moteur de simulation](docs/architecture.fr.svg)
+
+</details>
+
+- **Clients :** navigateur web (PC ou téléphone) et application Unity HITeC sur Meta Quest.
+- **Moteur de salle :** Unity, une instance par salle, synchronisée avec le web par Netcode for GameObjects et WebSocket.
+- **Service d'indicateurs :** Node.js et TypeScript, une trentaine d'indicateurs (finance, service, stock, carbone).
+- **Moteur de simulation :** Python, FastAPI, Redis.
+- **Hébergement :** Docker et nginx sur un serveur de l'école, réseau de l'école seulement.
+
+## État
+
+- **Juin 2026.** Première version utilisée en cours. Une partie du groupe a refusé le casque : le cours a été refait d'abord pour le web, casque en option.
+- **Octobre 2026.** Refait dans HITeC, web et casque dans la même salle.
+- **Depuis le 1er novembre 2026.** En pause, pas en production. L'instance de test du serveur de l'école est arrêtée.
+
+## Limites
+
+- La recette finale de la version d'octobre n'a pas été faite.
+- Conçu pour une école et un module.
+- Le code est privé : ce dépôt ne fait que documenter le projet.
+
+---
+
+**Anthony Hunt** · [Fiche du projet](https://ingevision.cloud/?p=lomo) · [LinkedIn](https://www.linkedin.com/in/anthony-hunt-3948a9196) · [GitHub](https://github.com/anthohunt)
+
+© 2026 Anthony Hunt. Textes et images : tous droits réservés ; le code n'est pas publié.
